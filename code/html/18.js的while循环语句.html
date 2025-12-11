@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js的while语句</title>
+</head>
+<body>
+    <script>
+        //  while循环语句
+
+        //  1.语法
+        /*  while(true){
+            代码块
+        }         */
+       //  条件为true就会运行代码块，不限制条件容易形成死循环
+
+       //  2.实例
+       /*  while(true){          条件为true时，代码会一直执行，直到页面崩溃
+        document.write('我爱你')
+       }         */
+        var a=1
+        while(a<=10){
+            document.write('i')
+            a++
+        }
+        document.write('<br>')
+
+        //  do…while
+        var b=1
+        do{
+            document.write('o')
+            b++
+        }
+        while(b<=10)
+
+        //  区别：如果条件不满足while里的内容，while不会输出，而do…while至少会输出一次
+        //  区别：while先判断条件再输出，而do…while会先输出一次，再判断条件
+    </script>
+</body>
+</html>

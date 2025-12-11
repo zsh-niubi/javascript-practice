@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js选择器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #div {
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        tr {
+            width: 400px;
+            height: 100px;
+        }
+
+        td {
+            width: 100px;
+            height: 100px;
+            background-color: rgb(255, 255, 255);
+            border: 2px solid #000;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="div">
+        <table>
+            <tr>
+                <td class="first"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="first"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="first"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="first"></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            //  jQuery选择器和css选择器一样
+            /*
+                    常用选择器
+                1.  id选择器:     #
+                2.  class选择器:  .
+                3.  后代选择器:   >、空格
+                4.  伪类选择器:   :first、:last、:eq(0)  
+                5.  特殊选择器:   children() 子代选择器  prve()  兄弟选择器      
+            */
+
+            //  使用jQuery将每一列的第一个背景色设置为rgb(255, 182, 193)
+            $('.first').css('background', 'rgb(255, 182, 193)');
+
+            //  使用jQuery将第二列第四个的背景色改为rgb(154, 205, 50)(在不加类名及id的情况下进行修改)
+            $('tr:eq(1)>td:eq(3)').css('background', 'rgb(154, 205, 50)')
+            //  :eq(n): n的值为索引值,从0开始数
+
+            //  使用jQuery将最后一列的最后一个的背景色改为rgb(0,0,255)
+            $('tr:last>td:last').css('background', 'rgb(0,0,255)');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js事件</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: wrap;
+        }
+
+        input {
+            width: 300px;
+            height: 30px;
+        }
+
+        #main>div {
+            width: 300px;
+            height: 200px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: wrap;
+        }
+
+        button {
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <!-- 
+            常见的鼠标事件：
+            1.click      鼠标单击触发
+            2.dblclick   鼠标双击触发
+            3.mouseover  鼠标放上触发
+            3.mouseout   鼠标离开触发
+            
+            常见的键盘事件：
+            1.keydown    回车键触发
+        -->
+        <div>
+            <input type="search" name="搜索" id="ss" onkeydown="keyDown()"
+                placeholder=" &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;点击后回车触发">
+            <button type="button" onclick="onClick()">点击切换背景色</button> <!-- onClick()意为点击后执行名为onClick的函数 -->
+            <button type="button" onmouseover="mouseOver()">鼠标放上变色</button>
+            <span>3s后背景色还原</span>
+        </div>
+    </div>
+    <script>
+        //  动态设置css样式：例：.style.background=''
+
+        //  将背景色还原
+        var huanYuan = () => setTimeout(() => document.getElementById('main').style.background = '', 3 * 1000)//  setTimeout(function(),time)  定时器
+
+        //  鼠标单击事件
+        var onClick = () => {
+            document.getElementById('main').style.background = 'rgb(255, 182, 193)'
+            huanYuan()
+        }
+
+
+        //  鼠标放上事件
+        var mouseOver = () => {
+            document.getElementById('main').style.background = 'rgb(154, 205, 50)'
+            huanYuan()
+        }
+
+        //  键盘事件
+        var keyDown = () => window.location = 'http://baidu.com'
+    </script>
+</body>
+
+</html>

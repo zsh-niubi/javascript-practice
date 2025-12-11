@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事件</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        div {
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <button type="button" id="btn_1">切换背景色</button>
+        <button type="button" id="btn_2">还原</button>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            //  jQuery的事件有两种写法
+            /*
+                1.使用on来完成事件
+                    $(selector).on(events, function () {
+                
+                    });
+                        selector:使用选择器选中需要写事件的标签
+                        events:事件名
+                2.使用事件名作为函数,在调用另一个函数
+                    $(selector).events(function () { 
+                
+                    });
+                        selector:使用选择器选中需要写事件的标签
+                        events:事件名
+            */
+            
+            //  例：利用点击事件来切换页面的背景色
+            
+            $('#btn_1').click(function () {
+                $('div').css('background', 'rgb(255, 182, 193)')
+            })
+            $('#btn_2').click(function () {
+                $('div').css('background', '')
+            })
+            
+            //  作用同上
+            $('#btn_1').on('click', function () {
+                $('div').css('background', 'rgb(255, 182, 193)')
+            });
+            $('#btn_2').on('click', function () {
+                $('div').css('background', '')
+            });
+        });
+    </script>
+</body>
+
+</html>

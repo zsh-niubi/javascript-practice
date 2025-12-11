@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: row wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <button type="button" id="btn">点击小窗</button>
+    </div>
+    <script>
+        var btn_b = document.querySelector('#btn')
+
+        btn_b.addEventListener('click', async () => {
+            var mw = await window.documentPictureInPicture.requestWindow({
+                width:300,
+                height:500
+            })
+        })
+    </script>
+</body>
+
+</html>

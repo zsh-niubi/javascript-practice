@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动画</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fff;
+            height: 100vh;
+        }
+
+        #dh {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background-color: rgb(255, 182, 193);
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="dh"></div>
+    <button type="button">点击按钮</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // var xh = () => {
+            //     for (var i = 0; i <= 682.5; i+=10) {
+            //         $('#dh').animate({
+            //             left: 2*i,
+            //             top: i
+            //         })
+            //     }
+            // }
+
+            // $('button').click(() => xh());
+
+            //  设置宽度及长度使用$().width来获取长度值，$().height()来获取高度值
+
+            var width = $('body').width() - $('#dh').width()
+            var height = $('body').height() - $('#dh').height()
+
+            //  设置动画的移动，将方块移动到页面右下角
+            var move = () => $('#dh').animate({
+                left: width,
+                top: height
+            },1*1000,'swing', () => {  //  1*1000为设置动画的执行过程的时间   swing为设置动画移动的速度，swing为先满后快再慢  函数代表动画结束后执行
+                    $('#dh').animate({
+                        left: 0 + 'px',
+                        top: 0 + 'px'
+                    }, 1 * 1000, 'swing')
+                })  //  1*1000为设置动画的执行过程的时间   swing为设置动画移动的速度，swing为先满后快再慢
+
+            //  点击执行动画的移动
+            $('button').click(() => move())
+        });
+    </script>
+</body>
+
+</html>

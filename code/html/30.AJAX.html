@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <button type="button">点击按钮</button>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        //  在运用AJAX前我们的网页都是同步交互
+
+        //  什么是同步交互： 指发送一个请求的时候需要等待这个请求的返回，才能发送下一个请求
+        //  什么是异步交互： 不需要等待一个请求的返回就可以发送下一个请求
+
+        //  什么是AJAX：Asynchronous JavaScript and XML的简称，在无需加载整个网页的前提下对网页进行局部更新，可以使网页快速的对用户的操作进行反馈，虽然是Asynchronous JavaScript and XML但是因为json有很多优势，就慢慢抛弃xml
+
+        //  异步交互的优势：用户的操作不需要像同步交互一样需要等待结果，异步交互只需要与服务器交互必要的内容，而不是更新整个页面；异步交互对带宽的压力比同步操作要小；通过AJAX进行异步交互不需要安装任何第三方插件
+
+        //  异步交互的劣势：破坏了原有浏览器的前进和后退机制，同步交互的数据容易保存下来，而异步交互是很难保存下来的；如果逻辑的执行需要用到前面执行的结果的话，异步交互处理起来会很麻烦；异步交互对浏览器的支持较弱；异步交互会引起一系列安全问题，例如sql注入攻击，跨站脚本攻击等问题
+
+        /*  AJAX实现的步骤：
+                1.创建AJAX的核心对象xmlxmlHttPrequest对象
+                2.通过xmlxmlHttPrequest对象和open()方法，与服务器建立连接
+                3.构建请求所需的数据内容，并通过XML request对象的send()方法，发送到服务器
+                4.通过xmlxmlHttPrequest对象提供的onreadystatechange事件监听服务器端你的通信状态
+                5.接受并处理服务器端对客户端响应的数据结果
+                6.处理结果更新到网页中
+        */
+
+        //  jquery AJAX
+
+        //  格式
+        /*
+            $.ajax({
+                url: "发送请求（提交或读取数据）的地址",
+                dataType: "预期服务器返回数据的类型",
+                type: "请求方式",
+                async: "true/false",
+                data: {
+                    发送到/ 读取后台（服务器）的数据
+            },
+                success: function (data) {
+                    请求成功时执行
+                },
+                error: function () {
+                    请求失败时执行
+                } 
+            })
+        */
+
+        //  注：（这些参数均为选填，如果不设置，按默认值处理）
+        /*
+            <1> url 默认为当前页地址
+
+            <2> dataType 可用类型：
+                （如果不指定，JQuery将自动根据http包mime信息返回responseXML或responseText，并作为回调函数参数传递）
+                xml：返回XML文档，可用JQuery处理
+                html：返回纯文本HTML信息
+                script：返回纯文本JavaScript代码
+                json：返回json数据
+                jsonp：(JSON with Padding) 是 json 的一种”使用模式”，可以让网页从别的域名（网站）那获取资料，即跨域读取数据。
+                    区别：json和jsonp的区别：jsonp可以跨域读取数据
+                text：返回纯文本字符串
+
+            <3> type 可用类型主要为post和get两种（默认为get）
+                get：从指定的资源请求数据（从服务器读取数据）
+                post：向指定的资源提交要被处理的数据（向服务器提交数据）
+
+            <4> async 异步方式，默认为true，即异步方式。当设置为false时，为同步方式
+                异步方式：ajax执行后，会继续执行ajax后面的脚本，直到服务器端返回数据后，触发ajax里的success方法，这时候执行的是两个线程
+                同步方式：在没有返回值之前，同步请求将锁住浏览器，用户其它操作必须等待请求完成才可以执行
+                说明：这里的同步和异步有待深入理解，以下实例均使用默认的异步方式
+
+            <5> data 请求的数据，{ }中可以填入多项数据。如果不填（一般为get请求），则读取对应地址的全部数据，此时可以在console中通过console.log(res)显示数据情况
+
+            <6> success 和 error 两个函数 一般需要设置，方便确定请求是否成功，以及请求成功后的提示或是对数据的处理和显示
+
+        */
+
+        //  API测试地址：https://api.vvhan.com/
+
+        $(document).ready(function () {
+            $.ajax({
+                type: "get",
+                url: "https://api.vvhan.com/api/weather",  //  天气API
+                dataType: "json",  //  返回的格式
+                data: {  //  请求的数据
+                    city: '泰州'  //  查询城市
+                },
+                success: e => {
+                    console.log(e);
+                },
+                error: f => {
+                    console.log('失败')
+                }
+            });
+
+            $.ajax({
+                type: "get",
+                url: "https://api.vvhan.com/api/text/sexy",  //  返回一句骚话
+                dataType: "text",
+                success: e => {
+                    console.log('成功' + e)
+                },
+                error: f => {
+                    console.log('失败' + f)
+                }
+            })
+        });
+    </script>
+</body>
+
+</html>

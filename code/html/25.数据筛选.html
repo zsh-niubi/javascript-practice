@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据筛选</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        div {
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        table {
+            width: 400px;
+            height: 700px;
+            background-color: lightpink;
+        }
+
+        td {
+            height: 100px;
+            width: 100px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <table>
+            <tr>
+                <td>姓名</td>
+                <td>年龄</td>
+                <td>性别</td>
+                <td>手机号</td>
+            </tr>
+            <tr>
+                <td>张三</td>
+                <td>17</td>
+                <td>男</td>
+                <td>001</td>
+            </tr>
+            <tr>
+                <td>李四</td>
+                <td>18</td>
+                <td>男</td>
+                <td>002</td>
+            </tr>
+            <tr>
+                <td>王五</td>
+                <td>16</td>
+                <td>男</td>
+                <td>003</td>
+            </tr>
+            <tr>
+                <td>老刘</td>
+                <td>19</td>
+                <td>女</td>
+                <td>004</td>
+            </tr>
+            <tr>
+                <td>张三</td>
+                <td>19</td>
+                <td>女</td>
+                <td>005</td>
+            </tr>
+            <tr>
+                <td>幺七</td>
+                <td>22</td>
+                <td>女</td>
+                <td>006</td>
+            </tr>
+        </table>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var tr = $('table>tbody').children('tr')
+
+            //  对数据进行筛选，筛选出每一行第一个的值为张三的数组
+            var zhi = tr.filter(a => $(tr[a]).children('td:eq(0)').text() == '张三')
+            //  console.log(zhi)
+
+            //  通过$().each遍历数组
+            $.each(zhi, function (indexInArray, valueOfElement) {
+                $(valueOfElement).mouseover(function () {
+                    $(this).css('background', 'rgb(255,255,255)')
+                })
+                $(valueOfElement).mouseout(function () {
+                    $(this).css('background', '')
+                })
+            })
+
+            //  通过for of遍历数组
+            for (const value of zhi) {
+                $(value).mouseover(function () {
+                    $(this).css('background', 'rgb(255,255,255)')
+                })
+                $(value).mouseout(function () {
+                    $(this).css('background', '')
+                })
+            }
+
+            //  通过for in遍历数组
+            for (const key in zhi) {
+                var zhi_in = $(zhi[key])
+                $(zhi_in).mouseover(function () {
+                    $(this).css('background', 'rgb(255,255,255)')
+                })
+                $(zhi_in).mouseout(function () {
+                    $(this).css('background', '')
+                })
+            }
+
+            //  使用for函数遍历
+            for (let i = 0; i < zhi.length; i++) {
+                var ii = $(zhi[i])
+                $(ii).mouseover(function () {
+                    $(this).css('background', 'rgb(255,255,255)');
+                });
+                $(ii).mouseout(function () {
+                    $(this).css('background', '');
+                });
+            }
+
+            //  使用while函数遍历
+            var p = 0
+            while (p < zhi.length) {
+                var pp = $(zhi[p])
+                $(pp).mouseover(function () {
+                    $(this).css('background', 'rgb(255,255,255)');
+                });
+                $(pp).mouseout(function () {
+                    $(this).css('background', '');
+                });
+                p++
+            }
+        });
+    </script>
+</body>
+
+</html>

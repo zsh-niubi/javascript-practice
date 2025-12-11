@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>demo</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+    <div id="num1"></div>
+    <div id="num2"></div>
+    <div id="num3"></div>
+    <div id="num4"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            //  常用的Math函数的用法
+
+            /*
+                1.Math.round(x)           四舍五入
+                2.Math.ceil(x)            退一发
+                3.Math.floor(x)           进一法
+                4.Math.random()           随机数
+                5.Math.sqrt(x)            x开平方
+                6.Math.pow(x,y)           x的y次方
+                7.Math.abs(x)             x的绝对值
+
+                **  特殊用法
+                Math.PI         圆周率
+            */
+
+            //  π的值       微软输入法输入uuxl在里面找
+            console.log(Math.PI)           //  3.141592653589793
+
+            //  对64进行开平方
+            console.log(Math.sqrt(64))     //  8
+
+            //  计算3的5次方
+            console.log(Math.pow(3, 5))    //  243
+
+            //  计算-256的绝对值
+            console.log(Math.abs(-256))    //  256
+
+
+            //  随机数
+            var nnn1 = Math.random() * 100
+
+            //  使用随机数生成0~100(含小数点)
+            $('#num1').text(nnn1)
+
+            //  对上面的随机数进行四舍五入
+            $('#num2').text(Math.round(nnn1))
+
+            //  对上面的随机数进行退一法
+            $('#num3').text(Math.floor(nnn1))
+
+            //  对上面的随机数进行进一法
+            $('#num4').text(Math.ceil(nnn1))
+
+            setInterval(() => {
+                window.location.reload()
+            }, 0.5 * 1000);
+        })
+    </script>
+</body>
+
+</html>

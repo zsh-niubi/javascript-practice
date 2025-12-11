@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三种动画</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        #main{
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        #first{
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+        .box{
+            width: 300px;
+            height: 100%;
+            background-color: rgb(255, 182, 193);
+        }
+        .box_show{
+            position: absolute;
+            left: 0;
+        }
+        .box_fade{
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%);
+        }
+        .box_slide{
+            position: absolute;
+            right: 0;
+        }
+        #second{
+            width: 100px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div id="first">
+            <div class="box box_show"></div>
+            <div class="box box_fade"></div>
+            <div class="box box_slide"></div>
+        </div>
+        <div id="second">
+            <button type="button" id="show">点击show</button>
+            <button type="button" id="fade">点击fade</button>
+            <button type="button" id="slide">点击slide</button>
+            <button type="button" id="togg">点击一起</button>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            //  show
+            $('#show').click(()=>$('.box_show').toggle(0.5*1000))  //  时间的单位为毫秒
+
+            //  fade
+            $('#fade').click(()=>$('.box_fade').fadeToggle(0.5*1000))
+
+            //  slide
+            $('#slide').click(()=>$('.box_slide').slideToggle(0.5*1000))
+            
+            //  一起
+            $('#togg').click(()=>{
+                $('.box_show').toggle(0.5*1000)
+                $('.box_fade').fadeToggle(0.5*1000)
+                $('.box_slide').slideToggle(0.5*1000)
+            })
+          
+        });
+    </script>
+</body>
+</html>

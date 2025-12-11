@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于js的字符串</title>
+</head>
+<body>
+    <script>
+            //1.js字符串的作用：用于存储和操作文本
+
+            //2.js字符串的声明：
+        var name='maniubi';
+        document.write(name)
+
+            //3.js字符串的拼接(+)
+              //理想
+        var ai='蔡徐坤喜欢打篮球'
+        document.write(ai)
+              //实际
+        //姓名：蔡徐坤
+        //爱好：喜欢打篮球
+        var ai1='蔡徐坤';
+        var ai2='喜欢打篮球'
+        var ai3=ai1+ai2;
+        document.write(ai3)
+
+           //4.字符串的属性(字符串的长度)
+        var ao='woxingma,wojiaomaniubi'
+        var wao=ao.length;
+        alert(wao)
+    </script>
+</body>
+</html>

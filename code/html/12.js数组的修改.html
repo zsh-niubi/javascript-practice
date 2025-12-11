@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js数组的修改</title>
+</head>
+<body>
+    <script>
+        //  1.join(n)  将数组元素连接成一个字符串
+        var a1=[1,2,3,4];
+        var a2=a1.join('#');  //  1#2#3#4
+        var a3=a1.join(' ');  //  1 2 3 4
+        document.write(a3+'<hr>')
+
+        //  2.在数组中添加新元素
+        //  ① =               (在数组的第N的位置添加元素)
+        //  ② push(n)         (在数组的末尾添加新元素)
+        //  ③ unshift(n,m……)      (在数组的开头添加新元素)
+        //  ④ splice(x,y,n)   (将数组从第x位开始的后y位的元素删除，并替换成n)
+        var b1=[1,2,3,4];
+        //  b1[4]=5;             1,2,3,4,5
+        //  b1.push(25)          1,2,3,4,25
+        //  b1.unshift(100)      100,1,2,3,4
+        //  b1.splice(1,2,99)    1,99,4
+
+        //  3.删除元素
+        //  ① delete          (删除数组第N个元素，删除的元素仍然占位)
+        //  ② shift()         (删除数组的第一个元素)
+        //  ③ pop()           (删除数组的最后一个元素)
+        //  ④ splice(x,y,n)   (将数组从索引第x位开始的后y位的元素删除，并替换成n)
+        var c1=[1,2,3,4];
+        //  delete c1[3]           1,2,3,empty(空)
+        //  c1.shift()             2,3,4
+        //  c1.pop()               1,2,3
+        //  c1.splice(1,2,99)      1,99,4
+
+        //  4.数组的合并
+        //  ①  两个数组的合并
+        var d1=[1,2];
+        var d2=[3,4];
+        var d4=d1.concat(d2);    //  1,2,3,4
+        //  ②  多个数组的合并
+        var d1=[1,2];
+        var d2=[3,4];
+        var d3=[5,6];
+        var d5=d1.concat(d2,d3)  //  1,2,3,4,5,6
+        document.write(d3+'<hr>');
+        
+        //  5.slice()  返回选定的元素
+        //  一个参数：
+        var e1=[1,2,3];
+        var e2=e1.slice(1)         //  从索引为1的位置截取到最后
+        //  两个参数：
+        var e3=[1,2,3,4];
+        var e4=e3.slice(1,2)       //  从索引为1的位置选取到索引为2的位置，但不包含2
+        document.write(e4)  
+
+    </script>
+</body>
+</html>

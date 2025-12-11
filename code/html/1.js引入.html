@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js引入</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <script src="../js/index.js"></script>
+    <script>
+        window.onload = function () {
+            document.getElementById('n1').innerHTML='红烧排骨';
+        }
+    </script>
+</head>
+<body>
+    <!-- Alt+B配合open插件快捷运行网页 -->
+    <!-- js引入方式
+      1.写在head标签内
+      2.写在body表现内
+        *js来渲染html标签内的内容：
+            <script>
+                document.getElementById('n1').innerHTML='红烧排骨'
+            </script>
+        放在head标签和body标签内区别：
+            代码执行顺序为线上后下，放在head标签内会无法找到要渲染的对象
+            如果必须让在head标签内,需要让网页先运行body标签内的内容:
+                <script>
+                    window.onload = function () {
+                        document.getElementById('n1').innerHTML='红烧排骨';
+                    }
+    </script>
+            放在需要渲染的标签后，因为代码的执行顺序可以很好的避免这种问题
+      3.写在单独的js文件内，使用script标签引入
+        例：<script src=""></script>
+
+    -->
+    <p id="n1"></p>
+    <p class="m1"></p>
+    <!-- 
+        <script>
+            document.getElementById('n1').innerHTML='红烧排骨';
+         </script>
+    -->
+
+</body>
+</html>

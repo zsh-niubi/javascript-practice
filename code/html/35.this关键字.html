@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>this关键字</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: row wrap;
+        }
+        button{
+            width: 100px;
+            height: 50px;
+            border-radius: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <button type="button">点击按钮</button>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            //  什么是this
+            //  this 关键字的行为与其他编程语言有所不同。this的值取决于函数的调用方式，而不是函数的定义方式
+
+            //  在箭头函数里面是没有this关键字,如果需要this同样的作用的值,需要使用事件参数的target属性
+
+            //  下列代码的两个在控制台输出的内容一样
+
+            $('button').click(function (e) {
+                console.log(this)
+            })
+
+            $('button').click(f => console.log(f.target))
+        })
+    </script>
+</body>
+
+</html>

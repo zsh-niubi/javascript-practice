@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="zh_CN">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+        body{
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: space-around;
+        }
+        .box{
+            background-color: rgb(255, 192, 203);
+            width: 300px;
+            height: 100%;
+        }
+        .show{
+            width:100%;
+            height: 300px;
+            background: #afeeee;
+        }
+        .btn{
+            background-color: papayawhip;
+            width: 100%;
+            margin: 0 auto;
+            height: 88px;
+            border-radius: 40px;
+            font-size: 25px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="show box_show"></div>
+        <button type="button" class="btn">点击试试</button>
+    </div>
+    <div class="box">
+        <div class="show box_fade"></div>
+        <button type="button" class="btn">点击试试</button>
+        <button type="button" class="btn" id="qb">一键全部</button>
+        <button type="button" class="btn" id="qc">清除一键全部事件</button>
+    </div>
+    <div class="box">
+        <div class="show box_slide"></div>
+        <button type="button" class="btn">点击试试</button>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $(".btn").on("click",function(){  //  此处不能使用箭头函数，箭头函数没有this
+
+                let divshow = $(this).prev("div").hasClass("box_show");  //  .prev()兄弟选择器   hasClass()检测是否含有括号内的类名，其值为布尔型
+                
+                if(divshow){
+                    $(this).prev("div").toggle(0.5*1000)
+                }
+
+                let divfade = $(this).prev("div").hasClass("box_fade")
+                if(divfade){
+                    $(this).prev("div").fadeToggle(0.5*1000)
+                }
+
+                let divSlide = $(this).prev("div").hasClass("box_slide")
+                if(divSlide){
+                    $(this).prev("div").slideToggle(0.5*1000)
+                }
+            })
+            $('#qb').on('click',()=>{
+                $('.box_show').toggle(0.5*1000);
+                $('.box_fade').fadeToggle(0.5*1000);
+                $('.box_slide').slideToggle(0.5*1000);
+            });
+
+            //  事件清除
+            $('#qc').on('click',()=>$('#qb').off());
+        })
+    </script>
+</body>
+</html>

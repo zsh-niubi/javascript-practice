@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态添加</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: row wrap;
+        }
+
+        #border {
+            width: 320px;
+            height: 320px;
+            background-color: #fff;
+            display: flex;
+            flex-flow: row wrap;
+            border: 10px solid lightblue;
+            background-color: lightpink;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <div id="border"></div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            //  quuery动态添加标签的函数
+            /*
+                1. append() : 在前面的选择器的元素内添加后面的标签
+                    例：
+                        $('#main').append(newElement)
+
+                2. appendTo() : 将前面的标签添加到后面的选择器的元素中
+                    例：
+                        newElement.appendTo('#main')
+            */
+
+
+            for (let i = 0; i < 100; i++) {
+                //  将jquery对象赋值给变量
+                var newElement = $('<div>')
+
+                //  动态添加css样式组
+                newElement.css({
+                    'width': '30px',
+                    'height': '30px',
+                    'border': '1px solid #000',
+                })
+
+                //  下面的两段代码的作用相同
+                $('#border').append(newElement)
+                //  newElement.appendTo('#main')
+            }
+        });
+    </script>
+</body>
+
+</html>

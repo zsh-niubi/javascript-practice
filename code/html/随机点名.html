@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机点名</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: row wrap;
+        }
+
+        #dianMing {
+            display: flex;
+            flex-flow: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <div id="dianMing">
+            <div id="winPeople">点击点名</div>
+            <button type="button" id="btn">开始</button>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../js/students.js"></script>
+    <script>
+        $(document).ready(function () {
+            var set1
+
+            var dm = () => {
+                set1 = setInterval(() => {
+                    var num = Math.floor(Math.random() * students.length)
+
+                    $('#winPeople').text(students[num].name);
+                }, 0.1 * 1000);
+            }
+            $('#btn').click(()=>{
+                if ($('#btn').text() == '开始') {
+                    $('#btn').text('点击暂停')
+
+                    dm()
+                } else {
+                    clearInterval(set1)
+                    $('#btn').text('开始')
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

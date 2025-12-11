@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js数组</title>
+</head>
+
+<body>
+    <script>
+        //  1.什么是数组：在一个变量中存储多个值
+        //  2.数组的声明
+        var a1 = 10;
+        var a2 = 20;
+        var a3 = 30;
+
+        var a1 = 10, a2 = 20, a3 = 30;
+
+        var num = [10, 20, 30];
+        var str = ['cxk', 'like', 'playing', 'basketball'];
+
+        //  new
+        var arr1 = new Array(10);
+        var arr1 = new Array(10, 20, 30);
+        var arr1 = new Array('cxk', 'like', 'playing', 'basketball');
+
+        //  3.数组的访问
+        var b = ['cxk', ' likes', ' playing', ' basketball'];
+        //    var b[0]   cxk
+        //    var b[1]   likes
+        //    var b[2]   playing
+        //    var b[3]   basketball
+        document.write(b[0], b[1], b[2], b[3] + '<br>');
+        //  修改内容
+        b[0] = 'laoDa';
+        document.write(b[0] + '<hr>')
+
+        //  4.数组的数据类型   object
+        //  typeOf
+        document.write(typeof b + '<hr>');  //object
+
+        //  5.数组的属性和方法
+        var c = ['cxk', ' likes', ' playing', ' basketball'];
+        //  length   长度 从1开始数
+        var c1 = c.length;
+        document.write(c1 + '<br>');
+
+        //  特殊
+        var c = ['cxk', ' likes', ' playing', ' basketball'];
+        //  c[c.length-1]   数组的最后一个
+        document.write(c[c.length - 1] + '<hr>');
+
+        //  6.遍历数组
+        //  for
+        for (var i = 0; i < c.length; i++) {
+            document.write(c[i] + '<br>')
+        }
+        document.write('<hr>')
+
+        //  foreach
+        c.forEach(function (value) {
+            document.write(value + '<br>');
+        })
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>键盘事件</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            /* background-color: #000; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            //  keydown()：检测任意按键被按下
+            //  keyup()：检测任意按键按下被松开
+            //$('body').keydown(()=>console.log('键盘按下了')).keyup(()=>console.log('键盘抬起了'))
+
+            //  使用keydown()来匹配上下左右键
+            $('body').keydown(e => {
+                console.log(e.key + ':' + e.keyCode)
+                switch (e.keyCode) {
+                    case 37:
+                        console.log('你按下了左键')
+                        break;
+                    case 38:
+                        console.log('你按下了上键')
+                        break;
+                    case 39:
+                        console.log('你按下了右键')
+                        break;
+                    case 40:
+                        console.log('你按下了下键')
+                        break;
+                }
+            })
+
+            //  keypress()：检测按键是否被按下（功能键除外）
+            //$('body').keypress()
+        });
+    </script>
+</body>
+
+</html>

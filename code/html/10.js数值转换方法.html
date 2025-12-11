@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js数值方法</title>
+</head>
+<body>
+    <script>
+        //  1.Number()  将对象值转为数字  typeof()  检测对象数据类型
+        var a1=10;
+        var a2='10'
+        var a3='a'
+        var a4=true;
+        document.write(Number(a1)+'<br>');   //  10
+        document.write(Number(a2)+'<br>');   //  10
+        document.write(Number(a3)+'<br>');   //  NuN
+        document.write(Number(a4)+'<br>');   //  1
+        document.write(typeof a1+'<br>');   //  number
+        document.write(typeof a2+'<br>');   //  string
+        document.write(typeof a4+'<hr>');   //  boolean
+
+        // 2.toString()    将对象值转换为字符串
+        var b1=10;
+        var b2=b1.toString();  
+        var b3=b1+b2;
+        document.write(Number(b3)+'<br>');   //  1010
+        var b4=true;
+        var b5=b4.toString();
+        document.write(b4+'<br>');  //  true
+        var b6=100;
+        var b7=b6.toString(2);    //二进制
+        var b8=b6.toString(8);    //八进制
+        var b9=b6.toString(10);   //十进制
+        var b10=b6.toString(16);  //十六进制
+        document.write(b7+'<br>');
+        document.write(b8+'<br>');
+        document.write(b9+'<br>');
+        document.write(b10+'<hr>');
+
+        //  3.toFixed()    将数据精确到第N位，默认精确到整数
+        var c1=1.2345;
+        var c2=c1.toFixed();
+        var c3=c1.toFixed(1);
+        var c4=c1.toFixed(2);
+        var c5=c1.toFixed(3);
+        document.write(c2+'<br>');
+        document.write(c3+'<br>');
+        document.write(c4+'<br>');
+        document.write(c5+'<br>');
+
+    </script>
+</body>
+</html>

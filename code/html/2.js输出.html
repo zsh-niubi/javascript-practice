@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js输出</title>
+</head>
+<body>
+    <!-- 
+        js输出：
+            页面输出：
+         1.document.write()
+            控制台输出：
+         2.console.log()
+            弹窗：
+         3.alert（）
+         4.window.alert()
+     -->
+        <p id="n1"></p>
+        <p id="n2"></p>
+        <script>
+            document.getElementById('n1').innerHTML='5 + 1'
+            document.getElementById('n2').innerHTML= 5 + 1    //不加引号会直接计算后输出
+
+        </script>
+</body>
+</html>

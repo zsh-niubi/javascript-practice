@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>定时器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            flex-flow: column wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <button type="button">清除定时器</button>
+        <div id="djs"></div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            //  两种定时器
+
+            //  1.setTimeout(function(){},time)
+            //  特点：一次性
+            //  优点：时间不一定准确
+            //  缺点：数据准确
+
+            //  2.setInterval(function(){},time)
+            //  特点：循环执行
+            //  优点：时间准确
+            //  缺点：数据不一定准确
+
+            var t1 = setTimeout(e => console.log('定时器1'), 3 * 1000)
+            var t2 = setInterval(e => console.log('定时器2'), 1 * 1000)
+
+            //  清除定时器
+
+            //  1.clearTimeout()   针对setTimeout来清楚定时器
+
+            //  2.clearInterval()  针对setInterval来清除定时器
+
+
+            //  需求：点击按钮时清除第二个定时器
+            $('button').click(() => {
+                clearInterval(t2)
+                console.log('定时器已清除')
+            })
+
+
+            //  递归
+            //  作用：递归函数在定义中调用自己
+            var i = 3
+
+            var xh = () => {
+                setTimeout(() => {
+                    $('#djs').text(i)
+                    i--
+
+                    if (i < 0) return  //  当倒计时到0的时候跳出函数
+
+                    xh()  //  调用函数
+                }, 1000)
+            }
+
+            xh()  //  调用函数
+        });
+    </script>
+</body>
+
+</html>

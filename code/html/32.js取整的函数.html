@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js原生的取整的两个函数</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+
+    </div>
+    <script>
+        //  js原生的两个取整的函数
+        /*
+            1.Math.floor()  将数字往小或等于取一个整数
+            2.Math.ceil()   将数字往大或等于取一个整数
+            3.Math.round()  将数字进行四舍五入
+            4.Math.trunc()  将数字进行去尾法(在正数的情况下和 Math.floor() 效果相同，在负数的情况下和 Math.ceil() 效果相同)
+
+            注：上述代码如果取整的数是一个整数，取值即为整数本身
+
+            parseInt()：将str ing类型的数字转成number类型(将string的值从左到右转换为number类型)
+        */
+        var num1 = 3.56
+        var num2 = 3
+        var num3 = -3.9
+        var num4 = '3aa'
+
+        var res1_1 = Math.floor(num1)
+        var res1_2 = Math.ceil(num1)
+        var res1_3 = Math.round(num1)
+        var res1_4 = Math.trunc(num1)
+        console.log(res1_1)  //  3
+        console.log(res1_2)  //  4
+        console.log(res1_3)  //  4
+        console.log(res1_4)  //  3
+
+        console.log('')
+
+        var res2_1 = Math.floor(num2)
+        var res2_2 = Math.ceil(num2)
+        var res2_3 = Math.round(num2)
+        var res2_4 = Math.trunc(num2)
+        console.log(res2_1)  //  3
+        console.log(res2_2)  //  3
+        console.log(res2_3)  //  3
+        console.log(res2_4)  //  3
+
+        console.log('')
+
+        var res3_1 = Math.floor(num3)
+        var res3_2 = Math.ceil(num3)
+        var res3_3 = Math.round(num3)
+        var res3_4 = Math.trunc(num3)
+        console.log(res3_1)  //  -4
+        console.log(res3_2)  //  -3
+        console.log(res3_3)  //  -4
+        console.log(res3_4)  //  -3
+
+        console.log('')
+
+        var res4_1 = Math.floor(num4)
+        var res4_2 = Math.ceil(num4)
+        var res4_3 = Math.round(num4)
+        var res4_4 = Math.trunc(num4)
+        console.log(res4_1)  //  NaN
+        console.log(res4_2)  //  NaN
+        console.log(res4_3)  //  NaN
+        console.log(res4_4)  //  NaN
+
+        console.log('')
+
+        console.log(parseInt(num1))  //  3
+        console.log(parseInt(num2))  //  3
+        console.log(parseInt(num3))  //  -3
+        console.log(parseInt(num4))  //  3
+        
+    </script>
+</body>
+
+</html>

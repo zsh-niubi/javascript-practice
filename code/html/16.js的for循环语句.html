@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js的for循环</title>
+</head>
+
+<body>
+    <script>
+        //  1.什么是js的for循环？
+        //  循环可以将代码块执行指定的次数
+
+        //  2.for循环的语法
+        /*  for(执行的次数){
+                执行的代码块
+            }       */
+        /*  for(语句1;语句2;语句3){
+                被执行的代码块
+            }        */
+
+        //  3.for循环遍历数组
+        var a = ['a', 'b', 'c', 'd', 'e']
+        //  以前输出数组   优点：简单，易用  缺点：繁琐
+        document.write(a[0])
+        document.write(a[1])
+        document.write(a[2])
+        document.write(a[3])
+        document.write(a[4])
+        document.write('<hr>')
+
+        for (var i = 0; i <= 4; i++) {
+            document.write(a[i])
+        }
+        document.write('<hr>')
+        for (var i = 0; i < a.length; i++) {
+            document.write(a[i])
+        }
+        //  for of循环以及for in循环
+        var b = [
+            {
+                name: '张三',
+                age: 18,
+                sex: true,
+                phone_num: '001'
+            },
+            {
+                name: '李四',
+                age: 17,
+                sex: true,
+                phone_num: '002'
+            },
+            {
+                name: '王五',
+                age: 19,
+                sex: false,
+                phone_num: '003'
+            }
+        ]
+        for (const value of b) {
+            //console.log(value)
+            //  输出符合值的对象
+            if (value.age >= 18) {
+                console.log('成年的人名' + value.name)
+            } else {
+                console.log('未成年的人名' + value.name)
+            }
+        }
+        //  作用同上
+        for (const key in b) {
+            //console.log(b[key])
+            if (b[key].age >= 18) {
+                console.log('成年的人名' + b[key].name)
+            } else {
+                console.log('未成年的人名' + b[key].name)
+            }
+        }
+
+    </script>
+</body>
+
+</html>

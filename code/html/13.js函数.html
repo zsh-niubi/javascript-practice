@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js函数</title>
+</head>
+
+<body>
+    <script>
+        //  1.什么是js函数
+        //    js函数就是为执行待定任务的代码块（作用域）
+
+        //  函数的语法
+        /*  function 函数名(pra1,pra2){
+                ......
+                return  //返回值
+            }
+        */
+
+        //  3.函数返回值
+        //  return
+
+        //  4.函数实例
+        //  需求：7*8=?  5*6=?
+        //  以前
+        var n1 = 7
+        var n2 = 8
+        var n3 = n1 * n2
+        document.write(n3 + '<br>')
+        var n4 = 5
+        var n5 = 6
+        var n7 = n4 * n5
+        document.write(n7 + '<hr>')
+        //  现在
+        //  对函数进行调用
+        var n = myNub(8, 2)
+        var m = myNub(3, 6)
+        var k = myNub(8, 9)
+        //  对函数进行声明
+        function myNub(m1, m2) {
+            return m1 * m2
+        }
+        document.write(n)
+
+        //  1.函数的声明
+        //  语法
+        /*  function function_name(par1,par2...){
+            要执行的代码
+        }             */
+        //  实例
+        function my_nub(x, y, z) {
+            return x + y + z;
+        }
+        //  2.匿名函数
+        /*  function(par1,par2){
+            要执行的代码
+        }               */
+
+        //  3.函数表达式   函数声明后调用
+        var niu = function my_nub(x, y, z) {
+            return x + y + z;
+        }
+        var a = niu(2, 3, 4)
+        //  alert(a)
+
+        //  4.函数的提升
+        var b = My_nub(2, 3, 4)
+        function My_nub(x, y, z) {
+            return x * y * z;
+        }
+        //  alert(b)
+
+        //  5.全局变量
+        var j = 100  //  作用于全局
+
+        //  6.局部变量
+        function nn() {
+            var k = 100   // 仅在大括号内生效
+        }
+
+        //  7.综合实例
+        var x = 10  // 全局变量
+        fun()  // 对函数的调用   
+        function fun() {  // 函数的声明
+            var x = 20  // 局部变量
+            document.write(x + '<br>')  // 20
+        }
+        document.write(x + '<br>')  // 10
+
+        var nn = function nnn(a, b, c) {
+            return a + b * c
+        }
+        var b = nn(2, 3, 4)
+        document.write(b + '<br>')
+
+        //  用了动态类型去声明函数时,下面的变量需要按变量名来声明
+
+        //  javascript函数可用在表达式中
+        function mmm(d, e, f) {
+            return d * e * f
+        }
+        var c = mmm(2, 3, 4) * 2
+        document.write(c + '<br>')
+
+        //  函数是对象
+        //  在JavaScript中的typeOf运算符会将函数返回‘function’,但是最好是将JavaScript的函数描述为对象
+        //  JavaScript函数都有属性和方法
+        //  arguments.length 会返回函数被调用时收到的参数数目
+        function qqq(a, b, c) {
+            return arguments.length
+        }
+        var d = qqq(5, 6, 7)
+        document.write(d + '<br>')  //  3
+
+        //  使用toString()以字符串返回函数
+        function www(a, b, c) {
+            return a + b + c
+        }
+        var e = www.toString()
+        document.write(e + '<br>')
+
+        //  箭头函数
+        //  箭头函数允许使用简短的语法来编写函数表达式,而不需要使用function和return关键字和大括号
+
+        //  ES5
+        var x = function (x, y) {
+            return x + y
+        }
+        var f = x(5, 6)
+        document.write(f + '<br>')
+        //  ES6
+        const y = (x, y) => x * y
+        var g = y(5, 6)
+        document.write(g + '<br>')
+
+        const z=(h)=>h+'新年快乐'
+        var h=z('郁加伟')
+        document.write(h+'<br>')
+
+        //  参数默认
+        //  如果调用时省略了参数(少于被声明的数量)，丢失值为undefined
+        function eee(x,y){
+            if(y==undefined){
+                y=10
+            }
+            return x*y
+        }
+        var m=eee(4)
+        document.write(m+'<br>')
+        
+        //  以函数形式调用函数
+        function rrr(x,y){
+            return x+y
+        }
+        var aa=rrr(2,3)
+        document.write(aa)
+        
+        //  this 关键字
+        /*  在JavaScript中，被称为this的事物，指的是“拥有”当前事物的对象
+            this的值，在函数使用时，是“拥有”该函数的对象
+            请注意this并不是变量，它属于关键字。无法改变this的值
+        */
+
+        //  全局对象
+        /*
+            当不带拥有者对象调用对象时，this的值成为全局对象
+            在Web浏览器中，全局对象就是浏览器对象
+            
+        */
+
+    </script>
+</body>
+
+</html>

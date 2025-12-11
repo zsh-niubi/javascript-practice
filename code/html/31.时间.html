@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        #main{
+            width: 100vw;
+            height: 100vh;
+            background-color: rgb(255, 182, 193);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div id="time_time"></div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            
+            //  使用定时器，1ms执行一次
+            setInterval(()=>{
+                var time=new Date()
+
+                //  定义一个用来存放时间的参数
+                var time_div=''
+
+                //  使用累加将时间添加到#tiem_time的div中
+                time_div+=time.getFullYear()+'年'
+                time_div+=time.getMonth()+'月'
+                time_div+=time.getDate()+'日'
+                time_div+=time.getHours()+'时'
+                time_div+=time.getMinutes()+'分'
+                time_div+=time.getSeconds()+'秒'
+                time_div+=time.getMilliseconds()+'毫秒'
+
+                //  将time_div的内容添加到html中
+                $('#time_time').text(time_div)
+            },1)
+        })
+    </script>
+</body>
+</html>

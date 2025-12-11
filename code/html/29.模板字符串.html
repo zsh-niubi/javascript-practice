@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模板字符串</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        button{
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <button type="button" onclick="onClick()">背景色慢慢变黑</button>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        //  什么是模板字符串？
+        // 在 JavaScript 里，模板字符串是一种特殊的字符串，它允许你嵌入表达式。模板字符串使用反引号（`）来界定，而非普通字符串所用的单引号（'）或者双引号（"）
+
+        //  写法：${}
+
+        //  语法：在模板字符串中，${} 被用来嵌入表达式，表达式的值会被计算出来，然后插入到字符串里
+        /*  
+            $ 是模板字符串语法的一部分，它与 ${} 一同使用，用来标记需要插入表达式的位置
+            大括号 {} 内部可以放置任何有效的 JavaScript 表达式，像变量、函数调用、运算表达式等
+        */
+
+        //  与jQuery的区别：
+        // 在 jQuery 里，$ 是 jQuery 对象的别名，它用于选取和操作 HTML 元素。而在模板字符串中，$ 是 JavaScript 语言自身的语法，用于嵌入表达式，二者用途不同
+        
+        var onClick = () => {
+            var i = 255
+            var t1 = setInterval(() => {
+                if (i >= 0) {
+                    $('#main').css('background', `rgb(${i}, ${i}, ${i})`)
+                    i -= 5
+                }
+                else {
+                    clearInterval(t1)
+                }
+            }, 0.3 * 1000);
+
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jquery常用函数</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: row wrap;
+        }
+
+        table {
+            text-align: center;
+            border: 1px solid #000;
+        }
+        tr {
+            height: 40px;
+        }
+
+        td{
+            width: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <table>
+            <tr>
+                <td>
+                    <a href="http://baidu.com">点击跳转</a>
+                </td>
+                <td>1</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>2</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>3</td>
+                <td>3</td>
+            </tr>
+        </table>
+        
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // jquery常用的函数
+
+            //  1.  $().parents()  父选择器,在当前的基础上往上找
+            //  2.  $().children()  子选择器,在当前的基础上往下找
+
+            //  3.  $().attr()  用于获取或设置元素的属性
+
+            //  4.  $().prepend() 用于在所选元素的内部开头添加内容
+            //  5.  $().append()  用于在所选元素的内部末尾添加内容
+
+            //  6.  $().remove() 用于移除所选元素及其所有子元素
+            //  7.  $().empty() 用于清空所选元素的所有子元素，但保留元素本身
+
+
+
+            //  需求：将第一行背景色设置为淡粉色，第二行设为淡蓝色，第三行为白色
+            $('table').children('tbody').children('tr:first').css('background', 'rgb(255, 182, 193)')
+            $('table').children('tbody').children('tr:eq(1)').css('background', 'rgb(173, 216, 230)')
+            $('table').children('tbody').children('tr:last').css('background', '#fff')
+
+            //  将#main的背景色改为黑色
+            $('table').parents('#main').css('background','#000')
+
+            //  将跳转链接的地址从百度改为：https://code.jquery.com/jquery-3.7.1.min.js
+            $('a').attr('href','https://code.jquery.com/jquery-3.7.1.min.js')
+
+            //  在第二行的第一个2的前面加1，在2的后面加3
+            $('table').children('tbody').children('tr:eq(1)').children('td:first').prepend('1')
+            $('table').children('tbody').children('tr:eq(1)').children('td:first').append('3')
+        })
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红点行动</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #main {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-flow: row wrap;
+        }
+
+        .hang {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <div id="qipan"></div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            //  设置一个9列，7行的棋盘
+
+            var hang = 7
+            var lie = 9
+
+            for (let i = 0; i < hang; i++) {
+                var hang_div = $('<div class = "hang">')
+
+                $('#qipan').append(hang_div);
+
+                for (let j = 0; j < lie; j++) {
+                    var lie_div = $('<div>')
+
+                    lie_div.css({
+                        'width': '20px',
+                        'height': '20px',
+                        'border': '1px solid #000',
+                        'background': 'lightblue'
+                    })
+
+                    lie_div.addClass(`hang_${i}`);
+                    lie_div.addClass(`lie_${j}`);
+
+                    hang_div.append(lie_div);
+                }
+            }
+
+            var position = {
+                x: Math.floor(hang / 2),
+                y: Math.floor(lie / 2)
+            }
+
+            var xuanRan = () => {
+                $(`.hang_${position.x}.lie_${position.y}`).css('background', 'red');
+            }
+            xuanRan()
+
+            $('body').keydown(e => {
+                $(`.hang_${position.x}.lie_${position.y}`).css('background', 'lightblue');
+
+                console.log(position)
+                switch (e.keyCode) {
+                    //  左上右下
+                    case 37:
+                        position = {
+                            x: position.x,
+                            y: position.y - 1
+                        }
+                        break;
+                    case 38:
+                        position = {
+                            x: position.x - 1,
+                            y: position.y
+                        }
+                        break;
+                    case 39:
+                        position = {
+                            x: position.x,
+                            y: position.y + 1
+                        }
+                        break;
+                    case 40:
+                        position = {
+                            x: position.x + 1,
+                            y: position.y
+                        }
+                        break;
+                }
+                xuanRan()
+            });
+
+        });
+    </script>
+</body>
+
+</html>
